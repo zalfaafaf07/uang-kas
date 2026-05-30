@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Uang Kas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="site-title">UANG KAS</h1>
+        <p class="site-sub">Catat pemasukan dengan cepat dan rapi</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card form-card">
+        <div class="form-row">
+          <input type="text" class="input" id="nama" placeholder="Nama" />
+          <input type="number" class="input" id="harga" placeholder="Harga (Rp)" />
+          <button class="btn primary" id="tambahBtn">Masukkan</button>
+        </div>
+      </section>
+
+      <section class="card list-card">
+        <h2 class="card-title">Daftar</h2>
+        <div class="data" id="data"></div>
+        <div class="total" id="total"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">Simple • Rapi • Responsif</div>
+    </footer>
+
+    <script>
+      const data = [];
+
+      function tambah() {
+        const nameEl = document.getElementById("nama");
+        const hargaEl = document.getElementById("harga");
+        const name = nameEl.value.trim();
+        const harga = Number(hargaEl.value) || 0;
+        if (!name) return nameEl.focus();
+        if (harga <= 0) return hargaEl.focus();
+
+        data.push({ name, harga });
+        nameEl.value = "";
+        hargaEl.value = "";
+        tampilkanData();
+      }
+
+      function tampilkanData() {
+        const dataDiv = document.getElementById("data");
+        dataDiv.innerHTML = "";
+
+        data.forEach((item) => {
+          const itemDiv = document.createElement("div");
+          itemDiv.className = "list-item";
+          itemDiv.textContent = `${item.name}: Rp ${item.harga.toLocaleString()}`;
+          dataDiv.appendChild(itemDiv);
+        });
+
+        let total = data.reduce((s, it) => s + it.harga, 0);
+        const totalDiv = document.getElementById("total");
+        totalDiv.textContent = `Total: Rp ${total.toLocaleString()}`;
+      }
+
+      document.getElementById("tambahBtn").addEventListener("click", tambah);
+      document.getElementById("nama").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("harga").focus();
+      });
+      document.getElementById("harga").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") tambah();
+      });
+
+      tampilkanData();
+    </script>
+  </body>
+</html>
